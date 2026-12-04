@@ -2,29 +2,27 @@ class Solution {
 public:
     void sortColors(vector<int>& nums) {
         int n = nums.size();
-        int count0 = 0, count1 = 0, count2 = 0;
+        int c0 = 0, c1 = 0, c2 = 0;
 
-        // total count of 0s, 1s, 2s
         for(int i=0; i<n; i++){
-            if(nums[i] == 0) {
-                count0++;
-            } else if(nums[i] == 1) {
-                count1++;
-            } else {
-                count2++;
+            if(nums[i] == 0){
+                c0++;
+            }else if(nums[i] == 1){
+                c1++;
+            }else{
+                c2++;
             }
         }
 
-        //overwrite the arr with 0s, 1s, 2s acc to their count
         int idx = 0;
 
-        for(int i=0; i<count0; i++){
+        for(int i=0; i<c0; i++){
             nums[idx++] = 0;
         }
-        for(int i=0; i<count1; i++){
+        for(int i=0; i<c1; i++){
             nums[idx++] = 1;
         }
-        for(int i=0; i<count2; i++){
+        for(int i=0; i<c2; i++){
             nums[idx++] = 2;
         }
     }
