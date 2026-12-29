@@ -20,7 +20,7 @@ public:
             fast = fast->next->next;
         }
 
-        // reverse LL
+        // reverse the sub LL from slow to tail
         ListNode* prev = NULL;
         ListNode* next = NULL;
         while(slow != NULL){
@@ -31,8 +31,8 @@ public:
         }
     
         // check palindrome
-        ListNode* left = head;
-        ListNode* right = prev;
+        ListNode* left = head;    //head of first sub ll
+        ListNode* right = prev;   //head of second sub ll (slow)
         while(right != NULL){
             if(left->val != right->val){
                 return false;
