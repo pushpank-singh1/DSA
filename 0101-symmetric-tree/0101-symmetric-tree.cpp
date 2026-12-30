@@ -12,24 +12,17 @@
 class Solution {
 public:
     bool check(TreeNode* left, TreeNode* right){
-        //both are null
         if(left == NULL && right == NULL){
             return true;
         }
-
-        //one is null
         if(left == NULL || right == NULL){
             return false;
         }
-
-        //different values
         if(left->val != right->val){
             return false;
         }
 
-        //check mirror sides
-        return check(left->left, right->right) &&
-                check(left->right, right->left);
+        return check(left->left, right->right) && check(left->right, right->left);
     }
 
     bool isSymmetric(TreeNode* root) {
