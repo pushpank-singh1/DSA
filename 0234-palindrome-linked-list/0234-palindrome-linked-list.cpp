@@ -14,25 +14,24 @@ public:
         ListNode* slow = head;
         ListNode* fast = head;
 
-        // find middle
         while(fast != NULL && fast->next != NULL){
             slow = slow->next;
             fast = fast->next->next;
         }
 
-        // reverse the sub LL from slow to tail
         ListNode* prev = NULL;
         ListNode* next = NULL;
+
         while(slow != NULL){
             next = slow->next;
             slow->next = prev;
             prev = slow;
             slow = next;
         }
-    
-        // check palindrome
-        ListNode* left = head;    //head of first sub ll
-        ListNode* right = prev;   //head of second sub ll (slow)
+
+        ListNode* left = head;
+        ListNode* right = prev;
+
         while(right != NULL){
             if(left->val != right->val){
                 return false;
