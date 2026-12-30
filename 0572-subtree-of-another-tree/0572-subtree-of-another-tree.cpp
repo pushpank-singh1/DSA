@@ -19,7 +19,7 @@ public:
         bool isLeftSame = isIdentical(p->left, q->left);
         bool isRightSame = isIdentical(p->right, q->right);
 
-        return isLeftSame && isRightSame && (p->val == q->val);
+        return isLeftSame && isRightSame && p->val == q->val;
     }
 
     bool isSubtree(TreeNode* root, TreeNode* subRoot) {
@@ -27,7 +27,6 @@ public:
             return root == subRoot;
         }
 
-        //if root = subroot, check that the subtree are identical
         if(root->val == subRoot->val && isIdentical(root, subRoot)){
             return true;
         }
