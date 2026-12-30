@@ -21,10 +21,8 @@ public:
         int leftHt = height(root->left);
         int rightHt = height(root->right);
 
-        //dia passes through root
         ans = max(ans, leftHt + rightHt);
 
-        //dia is either in left or right subtree
         return max(leftHt, rightHt) + 1;
     }
 
