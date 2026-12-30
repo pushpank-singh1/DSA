@@ -16,18 +16,18 @@ public:
             return 0;
         }
 
-        int leftHeight = height(root->left);
-        int rightHeight = height(root->right);
+        int leftHt = height(root->left);
+        int rightHt = height(root->right);
 
-        if(abs(leftHeight - rightHeight) > 1){
+        if(abs(leftHt - rightHt) > 1){
             return -1;
         }
 
-        if(leftHeight == -1 || rightHeight == -1){
+        if(leftHt == -1 || rightHt == -1){
             return -1;
         }
 
-        return max(leftHeight, rightHeight) + 1;
+        return max(leftHt, rightHt) + 1;
     }
 
     bool isBalanced(TreeNode* root) {
