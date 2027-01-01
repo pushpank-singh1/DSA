@@ -4,6 +4,7 @@ public:
         sort(strs.begin(), strs.end());
         int i = 0;
 
+        // since arr is sorted, compare first and last strings, as str b/w will always have the common prefix.
         string str1 = strs[0];
         string str2 = strs[strs.size() - 1];
 
